@@ -1,0 +1,10 @@
+{
+  "description": "An AI-powered platform for turning natural-language ideas into professional diagrams and structured reports, helping teams plan and document faster.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
