@@ -1,89 +1,150 @@
-# DesignMind Backend — OTP Authentication
+# DesignMind Backend
 
-Express + MongoDB Atlas + Mongoose + JWT. Authentication is passwordless: users request a one-time email code to sign up or log in.
+The DesignMind backend is a Node.js/Express API with MongoDB persistence and passwordless email OTP authentication.
 
-## Requirements
+## Technology
 
 - Node.js 20+
-- MongoDB Atlas database
-- For real email delivery: a transactional email provider with an approved/verified sender
+- Express 4
+- MongoDB with Mongoose 8
+- JWT authentication
+- Zod request validation
+- Helmet, CORS, Morgan, and Express Rate Limit
+- Brevo or console email delivery
 
-## Setup
+## Installation
 
 ```bash
+cd backend
 npm install
 cp .env.example .env
 ```
 
-Set `MONGODB_URI`, `JWT_SECRET`, and `OTP_SECRET` in `.env`. Generate the two secrets independently:
+Generate independent secrets:
 
 ```bash
 openssl rand -hex 32
 openssl rand -hex 32
 ```
 
-For local development, leave `EMAIL_PROVIDER=console`. Requesting an OTP prints it in the backend terminal. This mode is intentionally blocked in production.
+Set `MONGODB_URI`, `JWT_SECRET`, and `OTP_SECRET` in `.env`. `JWT_SECRET` and `OTP_SECRET` must each contain at least 32 characters.
 
-For Brevo, set:
+## Environment variables
+
+| Variable                      |                             Default | Description                                           |
+| ----------------------------- | ----------------------------------: | ----------------------------------------------------- |
+| `NODE_ENV`                    |                       `development` | Runtime environment                                   |
+| `PORT`                        |                              `5000` | HTTP port                                             |
+| `MONGODB_URI`                 |                            required | MongoDB or MongoDB Atlas connection string            |
+| `JWT_SECRET`                  |                            required | Secret used to sign JWTs; at least 32 characters      |
+| `OTP_SECRET`                  |                            required | Secret used to HMAC-hash OTPs; at least 32 characters |
+| `JWT_TTL_SECONDS`             |                            `604800` | JWT lifetime in seconds                               |
+| `FRONTEND_ORIGINS`            |             `http://localhost:5173` | Exact comma-separated CORS origins                    |
+| `EMAIL_PROVIDER`              |                           `console` | `console` or `brevo`                                  |
+| `BREVO_API_KEY`               |                                   — | Required for Brevo                                    |
+| `BREVO_SENDER_EMAIL`          |                                   — | Required verified sender for Brevo                    |
+| `BREVO_SENDER_NAME`           |                        `DesignMind` | Sender display name                                   |
+| `OTP_TTL_MINUTES`             |                                `10` | OTP validity period                                   |
+| `OTP_MAX_ATTEMPTS`            |                                 `5` | Maximum verification attempts                         |
+| `OTP_RESEND_COOLDOWN_SECONDS` |                                `60` | Resend cooldown                                       |
+| `COOKIE_SAME_SITE`            | `lax` locally, `none` in production | Cookie SameSite setting                               |
+
+## Running locally
+
+Use the console provider for local development:
 
 ```env
-EMAIL_PROVIDER=brevo
-BREVO_API_KEY=your_brevo_api_key
-BREVO_SENDER_EMAIL=your_verified_sender_email
-BREVO_SENDER_NAME=DesignMind
+NODE_ENV=development
+PORT=5000
+EMAIL_PROVIDER=console
+FRONTEND_ORIGINS=http://localhost:5173,http://localhost:8443
 ```
 
-Brevo's current API documentation requires a registered/verified sender and instructs users to configure a sending domain and sender. Do not assume that a Gmail address or an unverified sender will be accepted. You must satisfy the provider's current sender-verification requirements before relying on it for OTP delivery.
-
-Start the server:
+Start the API:
 
 ```bash
 npm run dev
 ```
 
-## API endpoints
+The API and health check are available at:
 
-Base URL: `/api/v1`
+- `http://localhost:5000/api/v1`
+- `http://localhost:5000/api/v1/health`
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/auth/signup/request-otp` | Request signup OTP; body: `{ "name", "email" }` |
-| POST | `/auth/signup/verify-otp` | Verify signup OTP and create user; body: `{ "name", "email", "otp" }` |
-| POST | `/auth/login/request-otp` | Request login OTP; body: `{ "email" }` |
-| POST | `/auth/login/verify-otp` | Verify login OTP; body: `{ "email", "otp" }` |
-| POST | `/auth/logout` | Clear auth cookie |
-| GET | `/auth/me` | Return current authenticated user |
-| GET | `/health` | Health check |
+## API
 
-Successful signup/login sets an HttpOnly JWT cookie. In development only, the response also includes the token to make API testing easier. The backend accepts the cookie or an `Authorization: Bearer <token>` header.
+Base path: `/api/v1`
 
-## Frontend integration
+| Method | Endpoint                   | Request body                                                     |
+| ------ | -------------------------- | ---------------------------------------------------------------- |
+| `POST` | `/auth/signup/request-otp` | `{ "name": "Ada", "email": "ada@example.com" }`                  |
+| `POST` | `/auth/signup/verify-otp`  | `{ "name": "Ada", "email": "ada@example.com", "otp": "123456" }` |
+| `POST` | `/auth/login/request-otp`  | `{ "email": "ada@example.com" }`                                 |
+| `POST` | `/auth/login/verify-otp`   | `{ "email": "ada@example.com", "otp": "123456" }`                |
+| `POST` | `/auth/logout`             | Empty body                                                       |
+| `GET`  | `/auth/me`                 | No body                                                          |
+| `GET`  | `/health`                  | No body                                                          |
 
-When calling the API from the browser, include credentials:
+Successful signup or login sets the HttpOnly `designmind_access_token` cookie. The API also accepts `Authorization: Bearer <token>` requests. In non-production environments, successful verification may include a token in the JSON response for API testing.
+
+## Browser integration
+
+Browser requests must include credentials:
 
 ```js
-const response = await fetch(`${import.meta.env.VITE_API_URL}/api/v1/auth/login/verify-otp`, {
-  method: 'POST',
-  credentials: 'include',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ email, otp }),
+await fetch("http://localhost:5000/api/v1/auth/login/request-otp", {
+  method: "POST",
+  credentials: "include",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ email: "ada@example.com" }),
 });
 ```
 
-Set `FRONTEND_ORIGINS` to the exact frontend origin, without a trailing slash, for example:
+Set `FRONTEND_ORIGINS` to each exact frontend origin, without trailing slashes.
+
+## Email providers
+
+### Console
+
+This is the default for local development. A requested OTP is printed in the backend terminal.
 
 ```env
-FRONTEND_ORIGINS=http://localhost:5173,https://your-app.vercel.app
+EMAIL_PROVIDER=console
 ```
 
-For separate Vercel and Render domains, production cookies use `SameSite=None; Secure` by default. Some browsers/privacy settings restrict third-party cookies across unrelated domains. A custom domain placing the frontend and API under the same site is the more reliable long-term arrangement.
+The console provider is rejected by the environment validation when `NODE_ENV=production`.
 
-## Security notes
+### Brevo
 
-- OTPs are six digits, expire after ten minutes by default, and are HMAC-hashed before storage.
-- OTP verification attempts and resend requests are rate-limited.
-- OTPs are single-use. A new OTP replaces the previous challenge.
-- MongoDB TTL cleanup is asynchronous; the verification query checks expiry itself.
-- Express rate-limit's default memory store is per process. Use a shared Redis-backed store before scaling to multiple backend instances.
-- JWT logout clears the browser cookie; a copied JWT remains valid until expiry. Add refresh-token rotation or token revocation if your threat model requires immediate server-side logout.
-- For production, also add monitoring, email-provider webhooks, and stronger abuse controls (for example, per-email and per-IP OTP throttling).
+Use a registered and approved/verified Brevo sender:
+
+```env
+EMAIL_PROVIDER=brevo
+BREVO_API_KEY=your_api_key
+BREVO_SENDER_EMAIL=verified@example.com
+BREVO_SENDER_NAME=DesignMind
+```
+
+The sender, sender identity, and account must satisfy Brevo's current verification requirements.
+
+## Scripts
+
+| Command         | Purpose                     |
+| --------------- | --------------------------- |
+| `npm run dev`   | Run with Node's watch mode  |
+| `npm start`     | Start the server            |
+| `npm run check` | Parse-check `src/server.js` |
+
+## Security behavior
+
+- OTPs are six digits and expire after the configured TTL.
+- OTP values are HMAC-hashed before database storage.
+- Challenges are single-use and replaced when a new OTP is issued.
+- Verification attempts and resend operations are rate-limited.
+- MongoDB TTL cleanup is asynchronous; expiry is also checked during verification.
+- JWT logout clears the cookie, but any copied unexpired JWT remains usable until expiry.
+- The in-memory rate limiter is process-local; use a shared store before horizontal scaling.
+
+## Deployment notes
+
+For separate frontend and API domains, configure HTTPS, exact CORS origins, and production cookie settings. Cross-site browser cookies require `SameSite=None; Secure`. A shared parent domain or custom domain is the more reliable arrangement where supported.
