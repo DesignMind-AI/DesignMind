@@ -48,14 +48,14 @@ export default function EditorSidebar({
         <p>{String(data.description ?? "No description available.")}</p>
       </div>
 
-      {data.technology && (
+      {Boolean(data.technology) && (
         <div className="sidebar-property">
           <label><Code2 size={13} /> Technology</label>
           <strong>{String(data.technology)}</strong>
         </div>
       )}
 
-      {data.group && (
+      {Boolean(data.group) && (
         <div className="sidebar-property">
           <label><Database size={13} /> Group</label>
           <strong>{String(data.group)}</strong>
