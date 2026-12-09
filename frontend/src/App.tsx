@@ -1,13 +1,21 @@
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
-import { checkSession, getErrorMessage, logout, requestOtp, verifyOtp } from "./authApi";
+import {
+  checkSession,
+  getErrorMessage,
+  logout,
+  requestOtp,
+  verifyOtp,
+} from "./authApi";
 import type { Node } from "@xyflow/react";
 
 import DiagramCanvas from "./components/diagram/DiagramCanvas";
 import PromptInput from "./components/editor/PromptInput";
 import EditorSidebar from "./components/editor/EditorSidebar";
-import { getSampleDiagram } from "./services/diagramApi";
+import {
+  generateDiagram as generateDiagramApi,
+  getSampleDiagram,
+} from "./services/diagramApi";
 import type { DiagramData } from "./types/diagram.types";
-
 
 type AuthMode = "login" | "signup";
 type AppRoute = "home" | "diagram" | AuthMode;
@@ -83,7 +91,9 @@ function DiagramArtwork() {
 
       <div className="ai-card">
         <div className="ai-card__top">
-          <span className="mini-spark"><SparkIcon /></span>
+          <span className="mini-spark">
+            <SparkIcon />
+          </span>
           <span>AI is generating</span>
           <span className="live-dot" />
         </div>
@@ -94,9 +104,13 @@ function DiagramArtwork() {
         </div>
         <div className="mini-flow">
           <div className="flow-node flow-node--start">Idea</div>
-          <div className="flow-line"><i /></div>
+          <div className="flow-line">
+            <i />
+          </div>
           <div className="flow-node flow-node--decision">AI</div>
-          <div className="flow-line"><i /></div>
+          <div className="flow-line">
+            <i />
+          </div>
           <div className="flow-node flow-node--end">Design</div>
         </div>
       </div>
@@ -112,7 +126,10 @@ function DiagramArtwork() {
 
       <div className="floating-card floating-card--report">
         <div className="report-icon">
-          <svg viewBox="0 0 20 20" fill="none"><path d="M5 2.5h7l3 3v12H5v-15Z" /><path d="M12 2.5v3h3M7.5 10h5m-5 3h5" /></svg>
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M5 2.5h7l3 3v12H5v-15Z" />
+            <path d="M12 2.5v3h3M7.5 10h5m-5 3h5" />
+          </svg>
         </div>
         <div>
           <b>Report ready</b>
@@ -156,39 +173,69 @@ function LandingPage({
         </nav>
         <div className="landing-header-actions">
           {isAuthenticated ? (
-            <button className="landing-header-cta" type="button" onClick={onLogout} disabled={logoutPending}>
+            <button
+              className="landing-header-cta"
+              type="button"
+              onClick={onLogout}
+              disabled={logoutPending}
+            >
               {logoutPending ? "Signing out..." : "Log out"}
             </button>
           ) : (
             <>
-              <button className="landing-signin" type="button" onClick={() => onNavigate("login")}>
+              <button
+                className="landing-signin"
+                type="button"
+                onClick={() => onNavigate("login")}
+              >
                 Log in
               </button>
-              <button className="landing-header-cta" type="button" onClick={() => onNavigate("signup")}>
+              <button
+                className="landing-header-cta"
+                type="button"
+                onClick={() => onNavigate("signup")}
+              >
                 Get started <ArrowIcon />
               </button>
             </>
           )}
         </div>
       </header>
-      {sessionError && <p className="landing-session-error" role="alert">{sessionError}</p>}
+      {sessionError && (
+        <p className="landing-session-error" role="alert">
+          {sessionError}
+        </p>
+      )}
 
       <section className="landing-hero">
         <div className="landing-hero-copy">
-          <div className="pill"><SparkIcon /> AI-POWERED VISUAL THINKING</div>
-          <h1>Big ideas deserve a <span>clearer picture.</span></h1>
+          <div className="pill">
+            <SparkIcon /> AI-POWERED VISUAL THINKING
+          </div>
+          <h1>
+            Big ideas deserve a <span>clearer picture.</span>
+          </h1>
           <p>
-            Turn a simple prompt into polished diagrams, system architecture, and structured reports.
-            Think clearly, create faster, and bring your next idea to life.
+            Turn a simple prompt into polished diagrams, system architecture,
+            and structured reports. Think clearly, create faster, and bring your
+            next idea to life.
           </p>
           <div className="landing-hero-actions">
-            <button className="primary-button landing-primary" type="button" onClick={() => onNavigate("signup")}>
+            <button
+              className="primary-button landing-primary"
+              type="button"
+              onClick={() => onNavigate("signup")}
+            >
               Start creating free <ArrowIcon />
             </button>
-            <a className="landing-secondary" href="#how-it-works">See how it works <span>↓</span></a>
+            <a className="landing-secondary" href="#how-it-works">
+              See how it works <span>↓</span>
+            </a>
           </div>
           <div className="landing-proof">
-            <span className="landing-proof-icon"><SparkIcon /></span>
+            <span className="landing-proof-icon">
+              <SparkIcon />
+            </span>
             <span>From first thought to finished diagram—in seconds.</span>
           </div>
         </div>
@@ -199,13 +246,21 @@ function LandingPage({
               <span className="landing-preview-label">DESIGNMIND STUDIO</span>
               <strong>Your ideas, in motion</strong>
             </div>
-            <span className="landing-preview-status"><i /> LIVE PREVIEW</span>
+            <span className="landing-preview-status">
+              <i /> LIVE PREVIEW
+            </span>
           </div>
           <DiagramArtwork />
           <div className="landing-preview-bottom">
-            <span><i className="type-dot type-dot--blue" /> Flowcharts</span>
-            <span><i className="type-dot type-dot--purple" /> UML &amp; systems</span>
-            <span className="landing-preview-generated"><SparkIcon /> AI generated</span>
+            <span>
+              <i className="type-dot type-dot--blue" /> Flowcharts
+            </span>
+            <span>
+              <i className="type-dot type-dot--purple" /> UML &amp; systems
+            </span>
+            <span className="landing-preview-generated">
+              <SparkIcon /> AI generated
+            </span>
           </div>
         </div>
       </section>
@@ -214,23 +269,41 @@ function LandingPage({
         <div className="landing-section-heading">
           <span className="eyebrow">MADE FOR YOUR NEXT BIG IDEA</span>
           <h2>Less blank page. More breakthrough.</h2>
-          <p>Everything you need to move from rough thought to ready-to-share work.</p>
+          <p>
+            Everything you need to move from rough thought to ready-to-share
+            work.
+          </p>
         </div>
         <div className="landing-feature-grid">
           <article className="landing-feature-card">
-            <span className="landing-feature-icon landing-feature-icon--blue"><SparkIcon /></span>
+            <span className="landing-feature-icon landing-feature-icon--blue">
+              <SparkIcon />
+            </span>
             <h3>Describe it. See it.</h3>
-            <p>Write what you have in mind and let AI shape it into a clear visual starting point.</p>
+            <p>
+              Write what you have in mind and let AI shape it into a clear
+              visual starting point.
+            </p>
           </article>
           <article className="landing-feature-card">
-            <span className="landing-feature-icon landing-feature-icon--violet"><DiagramIcon /></span>
+            <span className="landing-feature-icon landing-feature-icon--violet">
+              <DiagramIcon />
+            </span>
             <h3>Make complexity click.</h3>
-            <p>Map workflows, UML, and system architecture in a format everyone can follow.</p>
+            <p>
+              Map workflows, UML, and system architecture in a format everyone
+              can follow.
+            </p>
           </article>
           <article className="landing-feature-card">
-            <span className="landing-feature-icon landing-feature-icon--green"><ReportIcon /></span>
+            <span className="landing-feature-icon landing-feature-icon--green">
+              <ReportIcon />
+            </span>
             <h3>Share the whole story.</h3>
-            <p>Bring your diagrams together with structured reports that keep teams aligned.</p>
+            <p>
+              Bring your diagrams together with structured reports that keep
+              teams aligned.
+            </p>
           </article>
         </div>
       </section>
@@ -239,23 +312,39 @@ function LandingPage({
         <div className="landing-workflow-copy">
           <span className="eyebrow">A SIMPLE WAY TO GET THERE</span>
           <h2>From “what if?” to “there it is.”</h2>
-          <p>Spend less time setting things up and more time making your best ideas real.</p>
-          <button className="landing-workflow-cta" type="button" onClick={() => onNavigate("signup")}>
+          <p>
+            Spend less time setting things up and more time making your best
+            ideas real.
+          </p>
+          <button
+            className="landing-workflow-cta"
+            type="button"
+            onClick={() => onNavigate("signup")}
+          >
             Make your first diagram <ArrowIcon />
           </button>
         </div>
         <div className="landing-steps">
           <article className="landing-step">
             <span>01</span>
-            <div><h3>Start with a prompt</h3><p>Share your idea in plain language.</p></div>
+            <div>
+              <h3>Start with a prompt</h3>
+              <p>Share your idea in plain language.</p>
+            </div>
           </article>
           <article className="landing-step">
             <span>02</span>
-            <div><h3>Let AI map it out</h3><p>Get a structured visual you can build on.</p></div>
+            <div>
+              <h3>Let AI map it out</h3>
+              <p>Get a structured visual you can build on.</p>
+            </div>
           </article>
           <article className="landing-step">
             <span>03</span>
-            <div><h3>Refine and share</h3><p>Polish your work and bring everyone along.</p></div>
+            <div>
+              <h3>Refine and share</h3>
+              <p>Polish your work and bring everyone along.</p>
+            </div>
           </article>
         </div>
       </section>
@@ -268,7 +357,9 @@ function LandingPage({
             {logoutPending ? "Signing out..." : "Log out"}
           </button>
         ) : (
-          <button type="button" onClick={() => onNavigate("signup")}>Get started <ArrowIcon /></button>
+          <button type="button" onClick={() => onNavigate("signup")}>
+            Get started <ArrowIcon />
+          </button>
         )}
       </footer>
     </main>
@@ -326,7 +417,9 @@ function OtpModal({
 
   const setDigit = (index: number, value: string) => {
     const nextValue = value.replace(/\D/g, "").slice(-1);
-    setDigits((current) => current.map((digit, i) => (i === index ? nextValue : digit)));
+    setDigits((current) =>
+      current.map((digit, i) => (i === index ? nextValue : digit)),
+    );
     if (status === "error") {
       setStatus("idle");
       setMessage("");
@@ -338,8 +431,10 @@ function OtpModal({
     if (event.key === "Backspace" && !digits[index] && index > 0) {
       inputs.current[index - 1]?.focus();
     }
-    if (event.key === "ArrowLeft" && index > 0) inputs.current[index - 1]?.focus();
-    if (event.key === "ArrowRight" && index < 5) inputs.current[index + 1]?.focus();
+    if (event.key === "ArrowLeft" && index > 0)
+      inputs.current[index - 1]?.focus();
+    if (event.key === "ArrowRight" && index < 5)
+      inputs.current[index + 1]?.focus();
   };
 
   const handlePaste = (value: string) => {
@@ -365,7 +460,9 @@ function OtpModal({
       await verifyOtp(mode, { name, email, otp: digits.join("") });
       const authenticated = await checkSession();
       if (!authenticated) {
-        throw new Error("The code was accepted, but no signed-in session was found. Please try again.");
+        throw new Error(
+          "The code was accepted, but no signed-in session was found. Please try again.",
+        );
       }
       onVerified();
       setStatus("success");
@@ -394,36 +491,65 @@ function OtpModal({
   };
 
   return (
-    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => {
-      if (event.currentTarget === event.target) onClose();
-    }}>
-      <section className="otp-modal" role="dialog" aria-modal="true" aria-labelledby="otp-title">
-        <button className="close-button" onClick={onClose} aria-label="Close verification dialog">×</button>
+    <div
+      className="modal-backdrop"
+      role="presentation"
+      onMouseDown={(event) => {
+        if (event.currentTarget === event.target) onClose();
+      }}
+    >
+      <section
+        className="otp-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="otp-title"
+      >
+        <button
+          className="close-button"
+          onClick={onClose}
+          aria-label="Close verification dialog"
+        >
+          ×
+        </button>
         {status === "success" ? (
           <div className="success-state">
             <div className="success-ring">
-              <svg viewBox="0 0 24 24" fill="none"><path d="m6.5 12.5 3.5 3.5 7.5-8" /></svg>
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="m6.5 12.5 3.5 3.5 7.5-8" />
+              </svg>
             </div>
             <span className="eyebrow">VERIFICATION COMPLETE</span>
-            <h2 id="otp-title">{mode === "signup" ? "Account created!" : "Welcome back!"}</h2>
-            <p>Your email has been verified successfully. You’re ready to continue with DesignMind.</p>
+            <h2 id="otp-title">
+              {mode === "signup" ? "Account created!" : "Welcome back!"}
+            </h2>
+            <p>
+              Your email has been verified successfully. You’re ready to
+              continue with DesignMind.
+            </p>
             <button className="primary-button" onClick={onContinue}>
               Continue <ArrowIcon />
             </button>
           </div>
         ) : (
           <>
-            <div className="modal-icon"><MailIcon /><span /></div>
+            <div className="modal-icon">
+              <MailIcon />
+              <span />
+            </div>
             <span className="eyebrow">SECURE VERIFICATION</span>
             <h2 id="otp-title">Verify Your Email</h2>
             <p>We’ve sent a verification code to your email address.</p>
             <div className="email-chip">{email}</div>
 
-            <div className={`otp-inputs ${status === "error" ? "otp-inputs--error" : ""}`}>
+            <div
+              className={`otp-inputs ${status === "error" ? "otp-inputs--error" : ""}`}
+            >
               {digits.map((digit, index) => (
                 <input
                   key={index}
-                  ref={(element) => { inputs.current[index] = element; }}
+                  ref={(element) => {
+                    inputs.current[index] = element;
+                  }}
                   value={digit}
                   onChange={(event) => setDigit(index, event.target.value)}
                   onKeyDown={(event) => handleKey(index, event)}
@@ -443,18 +569,39 @@ function OtpModal({
               {status === "error" && <span>{message}</span>}
             </div>
 
-            <button className="primary-button verify-button" onClick={verify} disabled={status === "loading" || resending}>
-              {status === "loading" ? <><i className="spinner" /> Verifying code...</> : <>Verify &amp; Continue <ArrowIcon /></>}
+            <button
+              className="primary-button verify-button"
+              onClick={verify}
+              disabled={status === "loading" || resending}
+            >
+              {status === "loading" ? (
+                <>
+                  <i className="spinner" /> Verifying code...
+                </>
+              ) : (
+                <>
+                  Verify &amp; Continue <ArrowIcon />
+                </>
+              )}
             </button>
 
             <div className="resend-row">
               <span>Didn’t receive the code?</span>
-              <button onClick={resend} disabled={countdown > 0 || resending || status === "loading"}>
-                {resending ? "Sending..." : "Resend OTP"} {countdown > 0 && <b>00:{String(countdown).padStart(2, "0")}</b>}
+              <button
+                onClick={resend}
+                disabled={countdown > 0 || resending || status === "loading"}
+              >
+                {resending ? "Sending..." : "Resend OTP"}{" "}
+                {countdown > 0 && (
+                  <b>00:{String(countdown).padStart(2, "0")}</b>
+                )}
               </button>
             </div>
             <div className="secure-note">
-              <svg viewBox="0 0 16 16" fill="none"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>
+              <svg viewBox="0 0 16 16" fill="none">
+                <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
+                <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+              </svg>
               Protected by secure email verification
             </div>
           </>
@@ -493,8 +640,10 @@ function AuthScreen({
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     const nextErrors: { name?: string; email?: string } = {};
-    if (mode === "signup" && name.trim().length < 2) nextErrors.name = "Please enter your full name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) nextErrors.email = "Enter a valid email address.";
+    if (mode === "signup" && name.trim().length < 2)
+      nextErrors.name = "Please enter your full name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      nextErrors.email = "Enter a valid email address.";
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
 
@@ -514,43 +663,78 @@ function AuthScreen({
     <main className="auth-screen">
       <section className="auth-visual">
         <div className="visual-grid" />
-        <header><DesignMindLogo compact /></header>
+        <header>
+          <DesignMindLogo compact />
+        </header>
         <div className="visual-copy">
-          <div className="pill"><SparkIcon /> AI-POWERED CREATION</div>
-          <h1>From a simple prompt<br />to a <span>clearer vision.</span></h1>
-          <p>Transform ideas into polished diagrams, system architecture, and structured reports—in seconds.</p>
+          <div className="pill">
+            <SparkIcon /> AI-POWERED CREATION
+          </div>
+          <h1>
+            From a simple prompt
+            <br />
+            to a <span>clearer vision.</span>
+          </h1>
+          <p>
+            Transform ideas into polished diagrams, system architecture, and
+            structured reports—in seconds.
+          </p>
         </div>
         <DiagramArtwork />
         <div className="visual-footer">
-          <span>FLOWCHARTS</span><i /><span>UML</span><i /><span>REPORTS</span><i /><span>ARCHITECTURE</span>
+          <span>FLOWCHARTS</span>
+          <i />
+          <span>UML</span>
+          <i />
+          <span>REPORTS</span>
+          <i />
+          <span>ARCHITECTURE</span>
         </div>
       </section>
 
       <section className="auth-panel">
-        <div className="mobile-brand"><DesignMindLogo compact /></div>
+        <div className="mobile-brand">
+          <DesignMindLogo compact />
+        </div>
         <div className="auth-container">
           <div className="auth-heading" key={mode}>
-            <span className="eyebrow">{mode === "signup" ? "BEGIN YOUR JOURNEY" : "GOOD TO SEE YOU AGAIN"}</span>
-            <h2>{mode === "signup" ? "Create Your Account" : "Welcome Back"}</h2>
+            <span className="eyebrow">
+              {mode === "signup"
+                ? "BEGIN YOUR JOURNEY"
+                : "GOOD TO SEE YOU AGAIN"}
+            </span>
+            <h2>
+              {mode === "signup" ? "Create Your Account" : "Welcome Back"}
+            </h2>
             <p>
               {mode === "signup"
                 ? "Start transforming your ideas into intelligent diagrams and reports."
                 : "Continue creating amazing diagrams and reports with DesignMind."}
             </p>
           </div>
-          {sessionError && <p className="auth-session-error" role="alert">{sessionError}</p>}
+          {sessionError && (
+            <p className="auth-session-error" role="alert">
+              {sessionError}
+            </p>
+          )}
 
           <form onSubmit={submit} noValidate>
             {mode === "signup" && (
               <label className="field">
                 <span>Full Name</span>
-                <div className={`input-shell ${errors.name ? "input-shell--error" : ""}`}>
+                <div
+                  className={`input-shell ${errors.name ? "input-shell--error" : ""}`}
+                >
                   <UserIcon />
                   <input
                     value={name}
                     onChange={(event) => {
                       setName(event.target.value);
-                      if (errors.name) setErrors((current) => ({ ...current, name: undefined }));
+                      if (errors.name)
+                        setErrors((current) => ({
+                          ...current,
+                          name: undefined,
+                        }));
                     }}
                     placeholder="Enter your full name"
                     autoComplete="name"
@@ -562,14 +746,20 @@ function AuthScreen({
 
             <label className="field">
               <span>Email Address</span>
-              <div className={`input-shell ${errors.email ? "input-shell--error" : ""}`}>
+              <div
+                className={`input-shell ${errors.email ? "input-shell--error" : ""}`}
+              >
                 <MailIcon />
                 <input
                   type="email"
                   value={email}
                   onChange={(event) => {
                     setEmail(event.target.value);
-                    if (errors.email) setErrors((current) => ({ ...current, email: undefined }));
+                    if (errors.email)
+                      setErrors((current) => ({
+                        ...current,
+                        email: undefined,
+                      }));
                   }}
                   placeholder="you@company.com"
                   autoComplete="email"
@@ -578,25 +768,54 @@ function AuthScreen({
               {errors.email && <small>{errors.email}</small>}
             </label>
 
-            {requestError && <p className="auth-api-error" role="alert">{requestError}</p>}
-            <button className="primary-button auth-submit" type="submit" disabled={requestPending}>
-              {requestPending ? <><i className="spinner" /> Sending code...</> : <>{mode === "signup" ? "Sign Up" : "Login"} <ArrowIcon /></>}
+            {requestError && (
+              <p className="auth-api-error" role="alert">
+                {requestError}
+              </p>
+            )}
+            <button
+              className="primary-button auth-submit"
+              type="submit"
+              disabled={requestPending}
+            >
+              {requestPending ? (
+                <>
+                  <i className="spinner" /> Sending code...
+                </>
+              ) : (
+                <>
+                  {mode === "signup" ? "Sign Up" : "Login"} <ArrowIcon />
+                </>
+              )}
             </button>
           </form>
 
           <div className="trust-row">
-            <span><i>✓</i>No password required</span>
-            <span><i>✓</i>Secure OTP access</span>
+            <span>
+              <i>✓</i>No password required
+            </span>
+            <span>
+              <i>✓</i>Secure OTP access
+            </span>
           </div>
 
           <div className="switch-mode">
-            <span>{mode === "signup" ? "Already have an account?" : "Don’t have an account?"}</span>
-            <button type="button" onClick={() => switchMode(mode === "signup" ? "login" : "signup")}>
+            <span>
+              {mode === "signup"
+                ? "Already have an account?"
+                : "Don’t have an account?"}
+            </span>
+            <button
+              type="button"
+              onClick={() => switchMode(mode === "signup" ? "login" : "signup")}
+            >
               {mode === "signup" ? "Login" : "Sign Up"}
             </button>
           </div>
         </div>
-        <footer>© 2025 DesignMind <span /> Privacy <span /> Terms</footer>
+        <footer>
+          © 2025 DesignMind <span /> Privacy <span /> Terms
+        </footer>
       </section>
 
       {showOtp && (
@@ -616,7 +835,6 @@ function AuthScreen({
   );
 }
 
-
 function DesignEditor() {
   const [diagram, setDiagram] = useState<DiagramData | null>(null);
   const [selectedNode, setSelectedNode] = useState<Node | null>(null);
@@ -633,9 +851,7 @@ function DesignEditor() {
     setSelectedNode(null);
 
     try {
-      // Temporary: load sample JSON.
-      // Replace this with your generation API later.
-      const result = await getSampleDiagram();
+      const result = await generateDiagramApi(prompt);
       setDiagram(result);
     } catch (error) {
       console.error("Unable to load diagram:", error);
@@ -671,17 +887,11 @@ function DesignEditor() {
 
       <section className="editor-main">
         <div className="editor-left">
-          <PromptInput
-            onGenerate={generateDiagram}
-            loading={loading}
-          />
+          <PromptInput onGenerate={generateDiagram} loading={loading} />
         </div>
 
         <div className="editor-center">
-          <DiagramCanvas
-            diagram={diagram}
-            onSelectNode={setSelectedNode}
-          />
+          <DiagramCanvas diagram={diagram} onSelectNode={setSelectedNode} />
         </div>
 
         <EditorSidebar selectedNode={selectedNode} />
@@ -690,15 +900,14 @@ function DesignEditor() {
   );
 }
 
-
-
 export default function App() {
-  const normalizePath = () => window.location.pathname.replace(/\/+$/, "") || "/";
+  const normalizePath = () =>
+    window.location.pathname.replace(/\/+$/, "") || "/";
   const getRoute = (): AppRoute => {
     const path = normalizePath();
     if (path === "/signup") return "signup";
     if (path === "/signin") return "login";
-    if(path === "/diagram") return "diagram";
+    if (path === "/diagram") return "diagram";
     return "home";
   };
   const [route, setRoute] = useState<AppRoute>(getRoute);
@@ -709,14 +918,14 @@ export default function App() {
 
   useEffect(() => {
     const path = normalizePath();
-   if (
-  path !== "/" &&
-  path !== "/signin" &&
-  path !== "/signup" &&
-  path !== "/diagram"
-  ) {
-    window.history.replaceState(null, "", "/");
-  }
+    if (
+      path !== "/" &&
+      path !== "/signin" &&
+      path !== "/signup" &&
+      path !== "/diagram"
+    ) {
+      window.history.replaceState(null, "", "/");
+    }
 
     const handlePopState = () => setRoute(getRoute());
     window.addEventListener("popstate", handlePopState);
@@ -735,7 +944,9 @@ export default function App() {
       })
       .catch((error: unknown) => {
         if (!controller.signal.aborted && sessionVersion.current === version) {
-          setSessionError(`Unable to check your sign-in status: ${getErrorMessage(error)}`);
+          setSessionError(
+            `Unable to check your sign-in status: ${getErrorMessage(error)}`,
+          );
         }
       });
 
@@ -743,7 +954,8 @@ export default function App() {
   }, []);
 
   const navigate = (next: AppRoute) => {
-    const path = next === "home" ? "/" : next === "signup" ? "/signup" : "/signin";
+    const path =
+      next === "home" ? "/" : next === "signup" ? "/signup" : "/signin";
     if (normalizePath() !== path) window.history.pushState(null, "", path);
     setRoute(next);
   };
@@ -769,8 +981,8 @@ export default function App() {
   };
 
   if (route === "diagram") {
-  return <DesignEditor />;
-}
+    return <DesignEditor />;
+  }
 
   if (route === "home") {
     return (

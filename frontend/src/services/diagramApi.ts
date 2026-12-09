@@ -1,4 +1,3 @@
-
 import type { DiagramData } from "../types/diagram.types";
 
 export const sampleDiagram: DiagramData = {
@@ -95,13 +94,62 @@ export const sampleDiagram: DiagramData = {
   ],
 
   edges: [
-    { id: "e1", source: "start", target: "client", label: "Begin", type: "smoothstep", arrow: true },
-    { id: "e2", source: "client", target: "api", label: "POST /login", type: "smoothstep", arrow: true },
-    { id: "e3", source: "api", target: "database", label: "Find user", type: "smoothstep", arrow: true },
-    { id: "e4", source: "database", target: "decision", label: "User record", type: "smoothstep", arrow: true },
-    { id: "e5", source: "decision", target: "token", label: "Yes", type: "smoothstep", arrow: true },
-    { id: "e6", source: "token", target: "success", label: "Return JWT", type: "smoothstep", arrow: true },
-    { id: "e7", source: "decision", target: "failure", label: "No", type: "smoothstep", arrow: true },
+    {
+      id: "e1",
+      source: "start",
+      target: "client",
+      label: "Begin",
+      type: "smoothstep",
+      arrow: true,
+    },
+    {
+      id: "e2",
+      source: "client",
+      target: "api",
+      label: "POST /login",
+      type: "smoothstep",
+      arrow: true,
+    },
+    {
+      id: "e3",
+      source: "api",
+      target: "database",
+      label: "Find user",
+      type: "smoothstep",
+      arrow: true,
+    },
+    {
+      id: "e4",
+      source: "database",
+      target: "decision",
+      label: "User record",
+      type: "smoothstep",
+      arrow: true,
+    },
+    {
+      id: "e5",
+      source: "decision",
+      target: "token",
+      label: "Yes",
+      type: "smoothstep",
+      arrow: true,
+    },
+    {
+      id: "e6",
+      source: "token",
+      target: "success",
+      label: "Return JWT",
+      type: "smoothstep",
+      arrow: true,
+    },
+    {
+      id: "e7",
+      source: "decision",
+      target: "failure",
+      label: "No",
+      type: "smoothstep",
+      arrow: true,
+    },
   ],
 
   viewport: {
@@ -110,6 +158,57 @@ export const sampleDiagram: DiagramData = {
     zoom: 0.85,
   },
 };
+
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "/api/v1").replace(
+  /\/$/,
+  "",
+);
+
+export class DiagramApiError extends Error {
+  constructor(
+    message: string,
+    readonly status?: number,
+  ) {
+    super(message);
+    this.name = "DiagramApiError";
+  }
+}
+
+async function getErrorMessage(response: Response): Promise<string> {
+  const body = await response.text();
+  if (!body) return `Request failed (${response.status}).`;
+
+  try {
+    const payload = JSON.parse(body) as { message?: string };
+    return payload.message || `Request failed (${response.status}).`;
+  } catch {
+    return body.slice(0, 300);
+  }
+}
+
+export async function generateDiagram(prompt: string): Promise<DiagramData> {
+  const response = await fetch(`${API_BASE_URL}/diagrams/generate`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt }),
+  });
+
+  if (!response.ok) {
+    throw new DiagramApiError(await getErrorMessage(response), response.status);
+  }
+
+  const payload = (await response.json()) as {
+    success?: boolean;
+    diagram?: DiagramData;
+  };
+
+  if (!payload.diagram) {
+    throw new DiagramApiError("The server did not return a diagram.");
+  }
+
+  return payload.diagram;
+}
 
 export async function getSampleDiagram(): Promise<DiagramData> {
   return Promise.resolve(sampleDiagram);

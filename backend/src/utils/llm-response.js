@@ -37,7 +37,14 @@ export function normalizeDiagram(diagram) {
   const layout =
     typeof diagram.layout === "string"
       ? {
-          direction: diagram.layout,
+          direction:
+            diagram.layout === "vertical"
+              ? "TB"
+              : diagram.layout === "horizontal"
+                ? "LR"
+                : ["LR", "RL", "TB", "BT"].includes(diagram.layout)
+                  ? diagram.layout
+                  : "LR",
           nodeSpacing: 80,
           rankSpacing: 120,
         }

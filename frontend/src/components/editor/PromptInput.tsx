@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Sparkles, ArrowUp } from "lucide-react";
 
@@ -41,7 +40,7 @@ export default function PromptInput({
       </button>
 
       <span className="prompt-hint">
-        Currently using sample diagram data. AI generation will be connected later.
+        AI generation is connected to the DesignMind backend.
       </span>
     </div>
   );
