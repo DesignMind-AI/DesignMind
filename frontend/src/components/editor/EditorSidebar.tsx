@@ -60,6 +60,7 @@ export default function EditorSidebar({
           <label><Database size={13} /> Group</label>
           <strong>{String(data.group)}</strong>
         </div>
+        
       )}
 
       <div className="sidebar-property">
