@@ -1,8 +1,16 @@
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import { checkSession, getErrorMessage, logout, requestOtp, verifyOtp } from "./authApi";
+import type { Node } from "@xyflow/react";
+
+import DiagramCanvas from "./components/diagram/DiagramCanvas";
+import PromptInput from "./components/editor/PromptInput";
+import EditorSidebar from "./components/editor/EditorSidebar";
+import { getSampleDiagram } from "./services/diagramApi";
+import type { DiagramData } from "./types/diagram.types";
+
 
 type AuthMode = "login" | "signup";
-type AppRoute = "home" | AuthMode;
+type AppRoute = "home" | "diagram" | AuthMode;
 type OtpStatus = "idle" | "error" | "loading" | "success";
 
 function DesignMindLogo({ compact = false }: { compact?: boolean }) {
@@ -608,12 +616,89 @@ function AuthScreen({
   );
 }
 
+
+function DesignEditor() {
+  const [diagram, setDiagram] = useState<DiagramData | null>(null);
+  const [selectedNode, setSelectedNode] = useState<Node | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    getSampleDiagram().then(setDiagram);
+  }, []);
+
+  const generateDiagram = async (prompt: string) => {
+    console.log("User prompt:", prompt);
+
+    setLoading(true);
+    setSelectedNode(null);
+
+    try {
+      // Temporary: load sample JSON.
+      // Replace this with your generation API later.
+      const result = await getSampleDiagram();
+      setDiagram(result);
+    } catch (error) {
+      console.error("Unable to load diagram:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (!diagram) {
+    return <div className="editor-loading">Loading DesignMind...</div>;
+  }
+
+  return (
+    <main className="design-editor">
+      <header className="editor-header">
+        <div className="editor-brand">
+          <span className="editor-brand-icon">D</span>
+          <strong>DesignMind</strong>
+          <span className="editor-header-divider" />
+          <span>Diagram Studio</span>
+        </div>
+
+        <div className="editor-header-right">
+          <span className="editor-status">
+            <i /> Sample diagram
+          </span>
+
+          <a href="/" className="editor-home-link">
+            Back to home
+          </a>
+        </div>
+      </header>
+
+      <section className="editor-main">
+        <div className="editor-left">
+          <PromptInput
+            onGenerate={generateDiagram}
+            loading={loading}
+          />
+        </div>
+
+        <div className="editor-center">
+          <DiagramCanvas
+            diagram={diagram}
+            onSelectNode={setSelectedNode}
+          />
+        </div>
+
+        <EditorSidebar selectedNode={selectedNode} />
+      </section>
+    </main>
+  );
+}
+
+
+
 export default function App() {
   const normalizePath = () => window.location.pathname.replace(/\/+$/, "") || "/";
   const getRoute = (): AppRoute => {
     const path = normalizePath();
     if (path === "/signup") return "signup";
     if (path === "/signin") return "login";
+    if(path === "/diagram") return "diagram";
     return "home";
   };
   const [route, setRoute] = useState<AppRoute>(getRoute);
@@ -624,9 +709,14 @@ export default function App() {
 
   useEffect(() => {
     const path = normalizePath();
-    if (path !== "/" && path !== "/signin" && path !== "/signup") {
-      window.history.replaceState(null, "", "/");
-    }
+   if (
+  path !== "/" &&
+  path !== "/signin" &&
+  path !== "/signup" &&
+  path !== "/diagram"
+  ) {
+    window.history.replaceState(null, "", "/");
+  }
 
     const handlePopState = () => setRoute(getRoute());
     window.addEventListener("popstate", handlePopState);
@@ -677,6 +767,10 @@ export default function App() {
       setLogoutPending(false);
     }
   };
+
+  if (route === "diagram") {
+  return <DesignEditor />;
+}
 
   if (route === "home") {
     return (
