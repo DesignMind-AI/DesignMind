@@ -48,6 +48,12 @@ Set `MONGODB_URI`, `JWT_SECRET`, and `OTP_SECRET` in `.env`. `JWT_SECRET` and `O
 | `OTP_MAX_ATTEMPTS`            |                                 `5` | Maximum verification attempts                         |
 | `OTP_RESEND_COOLDOWN_SECONDS` |                                `60` | Resend cooldown                                       |
 | `COOKIE_SAME_SITE`            | `lax` locally, `none` in production | Cookie SameSite setting                               |
+| `LLM_PROVIDER`                |                            `openai` | OpenAI-compatible provider name                       |
+| `LLM_API_KEY`                 |                            required | OpenAI-compatible provider API key                    |
+| `LLM_MODEL`                   |                            required | Model identifier                                      |
+| `LLM_BASE_URL`                |         `https://api.openai.com/v1` | OpenAI-compatible API base URL                        |
+| `LLM_TIMEOUT_MS`              |                             `90000` | LLM request timeout                                   |
+| `LLM_MAX_TOKENS`              |                              `4000` | Maximum generated response tokens                     |
 
 ## Running locally
 
@@ -83,6 +89,7 @@ Base path: `/api/v1`
 | `POST` | `/auth/login/verify-otp`   | `{ "email": "ada@example.com", "otp": "123456" }`                |
 | `POST` | `/auth/logout`             | Empty body                                                       |
 | `GET`  | `/auth/me`                 | No body                                                          |
+| `POST` | `/diagrams/generate`       | `{ "prompt": "Create a user authentication flow" }`              |
 | `GET`  | `/health`                  | No body                                                          |
 
 Successful signup or login sets the HttpOnly `designmind_access_token` cookie. The API also accepts `Authorization: Bearer <token>` requests. In non-production environments, successful verification may include a token in the JSON response for API testing.
@@ -148,3 +155,48 @@ The sender, sender identity, and account must satisfy Brevo's current verificati
 ## Deployment notes
 
 For separate frontend and API domains, configure HTTPS, exact CORS origins, and production cookie settings. Cross-site browser cookies require `SameSite=None; Secure`. A shared parent domain or custom domain is the more reliable arrangement where supported.
+
+## Diagram generation
+
+API documentation and sequence diagrams are generated from the source using [Mermaid](https://mermaid-js.github.io/mermaid/#/).
+
+### Sequence diagrams
+
+Sequence diagrams visualize the flow of requests and events. To generate and view the diagrams:
+
+1. Install [Mermaid CLI](https://mermaid-js.github.io/mermaid-cli/) globally:
+
+   ```bash
+   npm install -g @mermaid-js/mermaid-cli
+   ```
+
+2. Generate the diagrams as SVG files:
+
+   ```bash
+   mmdc -i src/diagrams/sequence.mmd -o public/diagrams/sequence.svg
+   ```
+
+3. Open the generated SVG files in a browser or SVG viewer.
+
+### API documentation
+
+API documentation is generated from JSDoc comments in the source code. To generate the documentation:
+
+1. Install [jsdoc](https://jsdoc.app/) globally:
+
+   ```bash
+   npm install -g jsdoc
+   ```
+
+2. Generate the documentation in the `docs` directory:
+
+   ```bash
+   jsdoc -c jsdoc.json
+   ```
+
+3. Open `docs/index.html` in a browser to view the documentation.
+
+### Notes
+
+- Keep the Mermaid and JSDoc configurations in sync with the source code.
+- Include only the necessary diagrams and documentation in the production build.
