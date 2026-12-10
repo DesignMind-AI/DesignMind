@@ -18,7 +18,7 @@ import {
 import type { DiagramData } from "./types/diagram.types";
 
 type AuthMode = "login" | "signup";
-type AppRoute = "home" | "diagram" | AuthMode;
+type AppRoute = "home" | "app" | AuthMode;
 type OtpStatus = "idle" | "error" | "loading" | "success";
 
 function DesignMindLogo({ compact = false }: { compact?: boolean }) {
@@ -907,7 +907,7 @@ export default function App() {
     const path = normalizePath();
     if (path === "/signup") return "signup";
     if (path === "/signin") return "login";
-    if (path === "/diagram") return "diagram";
+    if (path === "/app") return "app";
     return "home";
   };
   const [route, setRoute] = useState<AppRoute>(getRoute);
@@ -922,7 +922,7 @@ export default function App() {
       path !== "/" &&
       path !== "/signin" &&
       path !== "/signup" &&
-      path !== "/diagram"
+      path !== "/app"
     ) {
       window.history.replaceState(null, "", "/");
     }
@@ -955,7 +955,13 @@ export default function App() {
 
   const navigate = (next: AppRoute) => {
     const path =
-      next === "home" ? "/" : next === "signup" ? "/signup" : "/signin";
+      next === "home"
+        ? "/"
+        : next === "signup"
+          ? "/signup"
+          : next === "login"
+            ? "/signin"
+            : "/app";
     if (normalizePath() !== path) window.history.pushState(null, "", path);
     setRoute(next);
   };
@@ -980,7 +986,22 @@ export default function App() {
     }
   };
 
-  if (route === "diagram") {
+  if (route === "app") {
+    if (!isAuthenticated) {
+      if (normalizePath() !== "/signin") {
+        window.history.replaceState(null, "", "/signin");
+      }
+      return (
+        <AuthScreen
+          mode="login"
+          sessionError={sessionError}
+          onAuthenticated={handleAuthenticated}
+          onContinue={() => navigate("app")}
+          onNavigate={navigate}
+        />
+      );
+    }
+
     return <DesignEditor />;
   }
 
@@ -1000,7 +1021,7 @@ export default function App() {
       mode={route}
       sessionError={sessionError}
       onAuthenticated={handleAuthenticated}
-      onContinue={() => navigate("home")}
+      onContinue={() => navigate("app")}
       onNavigate={navigate}
     />
   );
