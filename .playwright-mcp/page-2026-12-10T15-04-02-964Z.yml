@@ -1,0 +1,96 @@
+- main [ref=f7e3]:
+  - generic [ref=f7e4]:
+    - link "DesignMind home" [ref=f7e5] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f7e6]: DesignMind
+    - navigation "Main navigation" [ref=f7e16]:
+      - link "Features" [ref=f7e17] [cursor=pointer]:
+        - /url: "#features"
+      - link "How it works" [ref=f7e18] [cursor=pointer]:
+        - /url: "#how-it-works"
+    - generic [ref=f7e19]:
+      - button "Log in" [ref=f7e20] [cursor=pointer]
+      - button "Get started" [ref=f7e21] [cursor=pointer]
+  - generic [ref=f7e24]:
+    - generic [ref=f7e25]:
+      - generic [ref=f7e26]: AI-POWERED VISUAL THINKING
+      - heading "Big ideas deserve a clearer picture." [level=1] [ref=f7e29]: Big ideas deservea clearer picture.
+      - paragraph [ref=f7e30]: Turn a simple prompt into polished diagrams, system architecture, and structured reports. Think clearly, create faster, and bring your next idea to life.
+      - generic [ref=f7e31]:
+        - button "Start creating free" [ref=f7e32] [cursor=pointer]
+        - link "See how it works ↓" [ref=f7e35] [cursor=pointer]:
+          - /url: "#how-it-works"
+          - text: See how it works
+          - generic [ref=f7e36]: ↓
+    - generic [ref=f7e37]:
+      - generic [ref=f7e39]:
+        - generic [ref=f7e40]:
+          - generic [ref=f7e41]: DESIGNMIND STUDIO
+          - strong [ref=f7e42]: Your ideas, in motion
+        - generic [ref=f7e43]: DIAGRAM PREVIEW
+      - generic [aria-hidden] [ref=f7e45]:
+        - generic [ref=f7e57]:
+          - generic [ref=f7e58]: Workflow map
+          - generic [ref=f7e67]:
+            - generic [ref=f7e68]: Idea
+            - generic [ref=f7e71]: AI
+            - generic [ref=f7e74]: Design
+        - generic [ref=f7e75]:
+          - text: UML CLASS
+          - generic [ref=f7e76]:
+            - generic [ref=f7e77]: Diagram
+            - generic [ref=f7e78]: + generate()
+            - generic [ref=f7e79]: + export()
+        - generic [ref=f7e80]:
+          - generic [ref=f7e85]:
+            - generic [ref=f7e86]: Report outline
+            - generic [ref=f7e87]: Sections & details
+          - generic [ref=f7e88]: ✓
+        - generic [ref=f7e89]:
+          - generic [ref=f7e91]: Sequence
+          - generic [ref=f7e93]: Architecture
+      - generic [ref=f7e94]:
+        - generic [ref=f7e95]: Flowcharts
+        - generic [ref=f7e97]: UML & systems
+        - generic [ref=f7e99]: Ready to refine
+  - generic [ref=f7e102]:
+    - generic [ref=f7e103]:
+      - generic [ref=f7e104]: MADE FOR YOUR NEXT BIG IDEA
+      - heading "Less blank page. More breakthrough." [level=2] [ref=f7e105]
+      - paragraph [ref=f7e106]: Everything you need to move from rough thought to ready-to-share work.
+    - generic [ref=f7e107]:
+      - article [ref=f7e108]:
+        - heading "Describe it. See it." [level=3] [ref=f7e112]
+        - paragraph [ref=f7e113]: Write what you have in mind and let AI shape it into a clear visual starting point.
+      - article [ref=f7e114]:
+        - heading "Make complexity click." [level=3] [ref=f7e120]
+        - paragraph [ref=f7e121]: Map workflows, UML, and system architecture in a format everyone can follow.
+      - article [ref=f7e122]:
+        - heading "Share the whole story." [level=3] [ref=f7e127]
+        - paragraph [ref=f7e128]: Bring your diagrams together with structured reports that keep teams aligned.
+  - generic [ref=f7e129]:
+    - generic [ref=f7e130]:
+      - generic [ref=f7e131]: A SIMPLE WAY TO GET THERE
+      - heading "From “what if?” to “there it is.”" [level=2] [ref=f7e132]
+      - paragraph [ref=f7e133]: Spend less time setting things up and more time making your best ideas real.
+      - button "Make your first diagram" [ref=f7e134] [cursor=pointer]
+    - generic [ref=f7e137]:
+      - article [ref=f7e138]:
+        - generic [ref=f7e139]: "01"
+        - generic [ref=f7e140]:
+          - heading "Start with a prompt" [level=3] [ref=f7e141]
+          - paragraph [ref=f7e142]: Share your idea in plain language.
+      - article [ref=f7e143]:
+        - generic [ref=f7e144]: "02"
+        - generic [ref=f7e145]:
+          - heading "Let AI map it out" [level=3] [ref=f7e146]
+          - paragraph [ref=f7e147]: Get a structured visual you can build on.
+      - article [ref=f7e148]:
+        - generic [ref=f7e149]: "03"
+        - generic [ref=f7e150]:
+          - heading "Refine and share" [level=3] [ref=f7e151]
+          - paragraph [ref=f7e152]: Polish your work and bring everyone along.
+  - generic [ref=f7e153]:
+    - generic [ref=f7e154]: DesignMind
+    - generic [ref=f7e164]: Make your thinking visible.
+    - button "Get started" [ref=f7e165] [cursor=pointer]

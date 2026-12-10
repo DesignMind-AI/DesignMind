@@ -1,0 +1,2 @@
+[     659ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:8443/node_modules/.vite/deps/react-dom_client.js?v=46516114:14336
+[     870ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5000/api/v1/auth/me:1

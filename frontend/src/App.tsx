@@ -1,4 +1,7 @@
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
+import LandingScene, { DiagramSample } from "./components/landing/LandingScene";
+import "./landing.css";
+import "./auth.css";
 import {
   checkSession,
   getErrorMessage,
@@ -25,16 +28,13 @@ function DesignMindLogo({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`brand ${compact ? "brand--compact" : ""}`}>
       <div className="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 52 52" fill="none">
-          <path d="M17 13.5 26 8l9 5.5v10L26 29l-9-5.5v-10Z" />
-          <path d="M10 31.5 19 26l9 5.5v10L19 47l-9-5.5v-10Zm24-3 8-4.5v10l-8 4.5v-10Z" />
-          <circle cx="26" cy="18.5" r="2.6" />
-          <circle cx="19" cy="36.5" r="2.6" />
-          <circle cx="42" cy="24" r="2.6" />
-          <path d="m28.3 20 11.4 3M24.4 27.8 20.6 34" />
-        </svg>
+        <img src={import.meta.env.BASE_URL + "designmind-mark.svg"} width="24" height="24" alt="" />
       </div>
-      <span className="brand-name">DesignMind</span>
+      <img
+        className="brand-name brand-wordmark"
+        src={import.meta.env.BASE_URL + "designmind-wordmark.svg"}
+        alt="DesignMind"
+      />
     </div>
   );
 }
@@ -56,15 +56,6 @@ function MailIcon() {
   );
 }
 
-function UserIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <circle cx="10" cy="7" r="3" />
-      <path d="M4.5 16c.6-2.7 2.4-4 5.5-4s4.9 1.3 5.5 4" />
-    </svg>
-  );
-}
-
 function SparkIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -73,79 +64,76 @@ function SparkIcon() {
   );
 }
 
-function DiagramArtwork() {
-  return (
-    <div className="artwork" aria-hidden="true">
-      <div className="art-glow art-glow--one" />
-      <div className="art-glow art-glow--two" />
-      <svg className="connector-map" viewBox="0 0 620 620" fill="none">
-        <path d="M108 153h80c28 0 38 19 38 40v23c0 23 15 38 38 38h85" />
-        <path d="M352 156v55c0 25 17 43 42 43h113" />
-        <path d="M178 394h50c20 0 34-14 34-34v-22c0-24 15-41 39-41h54" />
-        <path d="M397 300v74c0 22-15 37-37 37h-61" />
-        <path d="M397 375c0 34 19 55 52 55h60" />
-        <circle cx="108" cy="153" r="4" fill="#A5B4FC" />
-        <circle cx="507" cy="254" r="4" fill="#C4B5FD" />
-        <circle cx="509" cy="430" r="4" fill="#93C5FD" />
-      </svg>
+const workflow = [
+  {
+    title: "Describe the idea",
+    detail: "Write what you want to map in plain language.",
+    preview: "Map the steps from creating an account to opening a workspace.",
+  },
+  {
+    title: "Let AI find the structure",
+    detail: "DesignMind identifies the steps and how they relate.",
+    preview: "Account creation → Email verification → Workspace access",
+  },
+  {
+    title: "Generate the diagram",
+    detail: "See the steps and connections on the canvas.",
+    preview: "A flowchart with three connected steps",
+  },
+  {
+    title: "Refine and share",
+    detail: "Review the visual and share it with your team.",
+    preview: "Account onboarding · Flowchart",
+  },
+];
 
-      <div className="ai-card">
-        <div className="ai-card__top">
-          <span className="mini-spark">
-            <SparkIcon />
-          </span>
-          <span>AI is generating</span>
-          <span className="live-dot" />
-        </div>
-        <div className="prompt-lines">
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="mini-flow">
-          <div className="flow-node flow-node--start">Idea</div>
-          <div className="flow-line">
-            <i />
-          </div>
-          <div className="flow-node flow-node--decision">AI</div>
-          <div className="flow-line">
-            <i />
-          </div>
-          <div className="flow-node flow-node--end">Design</div>
-        </div>
-      </div>
+const homeEntryKey = "designmind:home-entry";
+const homeEntryDuration = 1500;
 
-      <div className="floating-card floating-card--uml">
-        <span className="floating-label">UML CLASS</span>
-        <div className="uml-box">
-          <b>Diagram</b>
-          <span>+ generate()</span>
-          <span>+ export()</span>
-        </div>
-      </div>
+function HomeEntry() {
+  const [visible, setVisible] = useState(() => {
+    if (window.location.hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return false;
+    }
 
-      <div className="floating-card floating-card--report">
-        <div className="report-icon">
-          <svg viewBox="0 0 20 20" fill="none">
-            <path d="M5 2.5h7l3 3v12H5v-15Z" />
-            <path d="M12 2.5v3h3M7.5 10h5m-5 3h5" />
-          </svg>
-        </div>
-        <div>
-          <b>Report ready</b>
-          <span>24 sections generated</span>
-        </div>
-        <span className="check">✓</span>
-      </div>
+    try {
+      return window.sessionStorage.getItem(homeEntryKey) === null;
+    } catch {
+      return false;
+    }
+  });
 
-      <div className="floating-card floating-card--types">
-        <span className="type-dot type-dot--blue" />
-        <span>Sequence</span>
-        <span className="type-dot type-dot--purple" />
-        <span>Architecture</span>
+  useEffect(() => {
+    if (!visible) return;
+
+    try {
+      window.sessionStorage.setItem(homeEntryKey, "seen");
+    } catch {
+      // The current animation can still finish if storage becomes unavailable.
+    }
+
+    const dismiss = () => setVisible(false);
+    const timer = window.setTimeout(dismiss, homeEntryDuration);
+    window.addEventListener("keydown", dismiss);
+    window.addEventListener("pointerdown", dismiss);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", dismiss);
+      window.removeEventListener("pointerdown", dismiss);
+    };
+  }, [visible]);
+
+  return visible ? (
+    <div
+      className="dm-entry"
+      aria-hidden="true"
+      style={{ animationDuration: homeEntryDuration + "ms" }}
+    >
+      <div className="dm-entry-lockup dm-logo">
+        <DesignMindLogo compact />
       </div>
     </div>
-  );
+  ) : null;
 }
 
 function LandingPage({
@@ -161,208 +149,215 @@ function LandingPage({
   onLogout: () => void;
   onNavigate: (next: AuthMode) => void;
 }) {
+  const [activeStep, setActiveStep] = useState(0);
+  const start = () => onNavigate("signup");
+  const logoutText = logoutPending ? "Signing out..." : "Log out";
+  const step = workflow[activeStep];
+
   return (
-    <main className="landing-page">
-      <header className="landing-header">
-        <a className="landing-logo" href="/" aria-label="DesignMind home">
-          <DesignMindLogo compact />
-        </a>
-        <nav className="landing-nav" aria-label="Main navigation">
-          <a href="#features">Features</a>
-          <a href="#how-it-works">How it works</a>
-        </nav>
-        <div className="landing-header-actions">
-          {isAuthenticated ? (
-            <button
-              className="landing-header-cta"
-              type="button"
-              onClick={onLogout}
-              disabled={logoutPending}
-            >
-              {logoutPending ? "Signing out..." : "Log out"}
-            </button>
-          ) : (
-            <>
+    <div className="dm-page">
+      <HomeEntry />
+      <header className="dm-header">
+        <div className="dm-header-inner dm-shell">
+          <a className="dm-logo" href="/" aria-label="DesignMind home">
+            <DesignMindLogo compact />
+          </a>
+          <nav className="dm-nav" aria-label="Main navigation">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+          </nav>
+          <div className="dm-header-actions">
+            {isAuthenticated ? (
               <button
-                className="landing-signin"
+                className="dm-button dm-outline"
                 type="button"
-                onClick={() => onNavigate("login")}
+                onClick={onLogout}
+                disabled={logoutPending}
               >
-                Log in
+                {logoutText}
               </button>
-              <button
-                className="landing-header-cta"
-                type="button"
-                onClick={() => onNavigate("signup")}
-              >
-                Get started <ArrowIcon />
-              </button>
-            </>
-          )}
+            ) : (
+              <>
+                <button className="dm-login" type="button" onClick={() => onNavigate("login")}>
+                  Log in
+                </button>
+                <button className="dm-button dm-outline" type="button" onClick={start}>
+                  Get started <ArrowIcon />
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </header>
-      {sessionError && (
-        <p className="landing-session-error" role="alert">
-          {sessionError}
-        </p>
-      )}
-
-      <section className="landing-hero">
-        <div className="landing-hero-copy">
-          <div className="pill">
-            <SparkIcon /> AI-POWERED VISUAL THINKING
-          </div>
-          <h1>
-            Big ideas deserve a <span>clearer picture.</span>
-          </h1>
-          <p>
-            Turn a simple prompt into polished diagrams, system architecture,
-            and structured reports. Think clearly, create faster, and bring your
-            next idea to life.
+      <main>
+        {sessionError && (
+          <p className="landing-session-error" role="alert">
+            {sessionError}
           </p>
-          <div className="landing-hero-actions">
-            <button
-              className="primary-button landing-primary"
-              type="button"
-              onClick={() => onNavigate("signup")}
-            >
-              Start creating free <ArrowIcon />
-            </button>
-            <a className="landing-secondary" href="#how-it-works">
-              See how it works <span>↓</span>
-            </a>
-          </div>
-          <div className="landing-proof">
-            <span className="landing-proof-icon">
-              <SparkIcon />
-            </span>
-            <span>From first thought to finished diagram—in seconds.</span>
-          </div>
-        </div>
-
-        <div className="landing-preview">
-          <div className="landing-preview-top">
-            <div>
-              <span className="landing-preview-label">DESIGNMIND STUDIO</span>
-              <strong>Your ideas, in motion</strong>
-            </div>
-            <span className="landing-preview-status">
-              <i /> LIVE PREVIEW
-            </span>
-          </div>
-          <DiagramArtwork />
-          <div className="landing-preview-bottom">
-            <span>
-              <i className="type-dot type-dot--blue" /> Flowcharts
-            </span>
-            <span>
-              <i className="type-dot type-dot--purple" /> UML &amp; systems
-            </span>
-            <span className="landing-preview-generated">
-              <SparkIcon /> AI generated
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <section className="landing-features" id="features">
-        <div className="landing-section-heading">
-          <span className="eyebrow">MADE FOR YOUR NEXT BIG IDEA</span>
-          <h2>Less blank page. More breakthrough.</h2>
-          <p>
-            Everything you need to move from rough thought to ready-to-share
-            work.
-          </p>
-        </div>
-        <div className="landing-feature-grid">
-          <article className="landing-feature-card">
-            <span className="landing-feature-icon landing-feature-icon--blue">
-              <SparkIcon />
-            </span>
-            <h3>Describe it. See it.</h3>
-            <p>
-              Write what you have in mind and let AI shape it into a clear
-              visual starting point.
-            </p>
-          </article>
-          <article className="landing-feature-card">
-            <span className="landing-feature-icon landing-feature-icon--violet">
-              <DiagramIcon />
-            </span>
-            <h3>Make complexity click.</h3>
-            <p>
-              Map workflows, UML, and system architecture in a format everyone
-              can follow.
-            </p>
-          </article>
-          <article className="landing-feature-card">
-            <span className="landing-feature-icon landing-feature-icon--green">
-              <ReportIcon />
-            </span>
-            <h3>Share the whole story.</h3>
-            <p>
-              Bring your diagrams together with structured reports that keep
-              teams aligned.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className="landing-workflow" id="how-it-works">
-        <div className="landing-workflow-copy">
-          <span className="eyebrow">A SIMPLE WAY TO GET THERE</span>
-          <h2>From “what if?” to “there it is.”</h2>
-          <p>
-            Spend less time setting things up and more time making your best
-            ideas real.
-          </p>
-          <button
-            className="landing-workflow-cta"
-            type="button"
-            onClick={() => onNavigate("signup")}
-          >
-            Make your first diagram <ArrowIcon />
-          </button>
-        </div>
-        <div className="landing-steps">
-          <article className="landing-step">
-            <span>01</span>
-            <div>
-              <h3>Start with a prompt</h3>
-              <p>Share your idea in plain language.</p>
-            </div>
-          </article>
-          <article className="landing-step">
-            <span>02</span>
-            <div>
-              <h3>Let AI map it out</h3>
-              <p>Get a structured visual you can build on.</p>
-            </div>
-          </article>
-          <article className="landing-step">
-            <span>03</span>
-            <div>
-              <h3>Refine and share</h3>
-              <p>Polish your work and bring everyone along.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <footer className="landing-footer">
-        <DesignMindLogo compact />
-        <span>Make your thinking visible.</span>
-        {isAuthenticated ? (
-          <button type="button" onClick={onLogout} disabled={logoutPending}>
-            {logoutPending ? "Signing out..." : "Log out"}
-          </button>
-        ) : (
-          <button type="button" onClick={() => onNavigate("signup")}>
-            Get started <ArrowIcon />
-          </button>
         )}
+        <section className="dm-hero dm-shell" aria-labelledby="dm-hero-title">
+          <div className="dm-hero-copy">
+            <p className="dm-kicker dm-mono">AI diagram workspace</p>
+            <h1 id="dm-hero-title">
+              Give ideas
+              <br />a <em>visible</em> structure.
+            </h1>
+            <div className="dm-hero-side">
+              <p className="dm-lede">
+                Describe what you have in mind. DesignMind turns your words into flowcharts, UML
+                diagrams, and system maps you can build on.
+              </p>
+              <div className="dm-actions">
+                <button className="dm-button dm-primary" type="button" onClick={start}>
+                  Start creating <ArrowIcon />
+                </button>
+                <a className="dm-button dm-outline" href="#features">
+                  Explore features <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <LandingScene />
+        </section>
+        <section
+          className="dm-section dm-features dm-shell"
+          id="features"
+          aria-labelledby="dm-features-title"
+        >
+          <div className="dm-section-index dm-mono">Features</div>
+          <div>
+            <h2 id="dm-features-title">Make the relationships clear.</h2>
+            <div className="dm-feature-list">
+              <article>
+                <div>
+                  <SparkIcon />
+                  <h3>Start with your own words</h3>
+                  <p>
+                    Describe a process or a system in plain language and get a diagram you can
+                    refine.
+                  </p>
+                </div>
+                <blockquote>“Map how a new user joins a workspace.”</blockquote>
+              </article>
+              <article>
+                <div>
+                  <DiagramIcon />
+                  <h3>Map the system</h3>
+                  <p>
+                    Use flowcharts, UML, and architecture diagrams to show how the parts fit
+                    together.
+                  </p>
+                </div>
+                <DiagramSample nodes={["Web client", "Application API", "Database"]} />
+              </article>
+              <article>
+                <div>
+                  <ReportIcon />
+                  <h3>Give the diagram context</h3>
+                  <p>
+                    Pair your diagram with a structured report to explain the process and capture
+                    decisions.
+                  </p>
+                </div>
+                <div className="dm-report">
+                  <p className="dm-mono">Example report outline</p>
+                  <ol>
+                    <li>Overview</li>
+                    <li>Process</li>
+                    <li>Next steps</li>
+                  </ol>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="dm-section dm-workflow dm-shell" id="how-it-works">
+          <div>
+            <p className="dm-kicker dm-mono">How it works</p>
+            <h2>
+              From first thought
+              <br /> to finished diagram.
+            </h2>
+            <p className="dm-lede">
+              See how a single prompt becomes a structured visual you can refine.
+            </p>
+            <button className="dm-button dm-outline" type="button" onClick={start}>
+              Make your first diagram <ArrowIcon />
+            </button>
+          </div>
+          <div className="dm-workflow-board">
+            <ol aria-label="Workflow steps">
+              {workflow.map(({ title, detail }, index) => (
+                <li key={title}>
+                  <button
+                    type="button"
+                    aria-pressed={activeStep === index}
+                    onClick={() => setActiveStep(index)}
+                  >
+                    <span className="dm-step-index dm-mono">0{index + 1}</span>
+                    <span>
+                      <strong>{title}</strong>
+                      <span>{detail}</span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <div className="dm-workflow-example" aria-live="polite" aria-atomic="true">
+              <p className="dm-mono">Example · {step.title}</p>
+              {activeStep === 2 ? (
+                <DiagramSample nodes={["Create account", "Verify email", "Open workspace"]} />
+              ) : (
+                <p>{step.preview}</p>
+              )}
+            </div>
+          </div>
+        </section>
+        <section className="dm-final dm-shell">
+          <h2>
+            Your ideas deserve
+            <br /> a clearer vision.
+          </h2>
+          <p>Start transforming your ideas into intelligent diagrams with DesignMind.</p>
+          <button className="dm-button dm-primary" type="button" onClick={start}>
+            Start creating <ArrowIcon />
+          </button>
+        </section>
+      </main>
+      <footer className="dm-footer">
+        <div className="dm-footer-inner dm-shell">
+          <div className="dm-footer-brand">
+            <a className="dm-logo" href="/" aria-label="DesignMind home">
+              <DesignMindLogo compact />
+            </a>
+            <p>Make your thinking visible.</p>
+          </div>
+          <nav className="dm-footer-nav" aria-labelledby="dm-footer-explore">
+            <h2 className="dm-mono" id="dm-footer-explore">Explore</h2>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+          </nav>
+          <div className="dm-footer-account">
+            <h2 className="dm-mono">Account</h2>
+            {isAuthenticated ? (
+              <button
+                className="dm-button dm-footer-button"
+                type="button"
+                onClick={onLogout}
+                disabled={logoutPending}
+              >
+                {logoutText}
+              </button>
+            ) : (
+              <button className="dm-button dm-footer-button" type="button" onClick={start}>
+                Get started <ArrowIcon />
+              </button>
+            )}
+          </div>
+        </div>
       </footer>
-    </main>
+    </div>
   );
 }
 
@@ -624,6 +619,7 @@ function AuthScreen({
   onContinue: () => void;
   onNavigate: (next: AuthMode) => void;
 }) {
+  const isSignIn = mode === "login";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
@@ -660,58 +656,30 @@ function AuthScreen({
   };
 
   return (
-    <main className="auth-screen">
-      <section className="auth-visual">
-        <div className="visual-grid" />
-        <header>
+    <main className={`dm-page dm-auth ${isSignIn ? "dm-signin" : "dm-signup"}`}>
+      <header className="dm-signin-header">
+        <a className="dm-logo" href="/" aria-label="DesignMind home">
           <DesignMindLogo compact />
-        </header>
-        <div className="visual-copy">
-          <div className="pill">
-            <SparkIcon /> AI-POWERED CREATION
-          </div>
-          <h1>
-            From a simple prompt
-            <br />
-            to a <span>clearer vision.</span>
-          </h1>
-          <p>
-            Transform ideas into polished diagrams, system architecture, and
-            structured reports—in seconds.
-          </p>
-        </div>
-        <DiagramArtwork />
-        <div className="visual-footer">
-          <span>FLOWCHARTS</span>
-          <i />
-          <span>UML</span>
-          <i />
-          <span>REPORTS</span>
-          <i />
-          <span>ARCHITECTURE</span>
-        </div>
-      </section>
-
+        </a>
+        <a className="dm-signin-home" href="/">
+          Back to home <span aria-hidden="true">↗</span>
+        </a>
+      </header>
       <section className="auth-panel">
-        <div className="mobile-brand">
-          <DesignMindLogo compact />
-        </div>
         <div className="auth-container">
-          <div className="auth-heading" key={mode}>
-            <span className="eyebrow">
-              {mode === "signup"
-                ? "BEGIN YOUR JOURNEY"
-                : "GOOD TO SEE YOU AGAIN"}
-            </span>
-            <h2>
-              {mode === "signup" ? "Create Your Account" : "Welcome Back"}
-            </h2>
-            <p>
-              {mode === "signup"
-                ? "Start transforming your ideas into intelligent diagrams and reports."
-                : "Continue creating amazing diagrams and reports with DesignMind."}
-            </p>
-          </div>
+          {isSignIn ? (
+            <div className="dm-signin-heading">
+              <p className="dm-mono">Workspace access</p>
+              <h1>Sign in.</h1>
+              <p>Enter your email and we'll send you a one-time sign-in code.</p>
+            </div>
+          ) : (
+            <div className="dm-signup-heading dm-signin-heading">
+              <p className="dm-mono">Get started with DesignMind</p>
+              <h1>Create your account.</h1>
+              <p>Enter your name and email. We’ll send a code to verify your address.</p>
+            </div>
+          )}
           {sessionError && (
             <p className="auth-session-error" role="alert">
               {sessionError}
@@ -722,11 +690,10 @@ function AuthScreen({
             {mode === "signup" && (
               <label className="field">
                 <span>Full Name</span>
-                <div
-                  className={`input-shell ${errors.name ? "input-shell--error" : ""}`}
-                >
-                  <UserIcon />
+                <div className={`input-shell ${errors.name ? "input-shell--error" : ""}`}>
                   <input
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "sign-up-name-error" : undefined}
                     value={name}
                     onChange={(event) => {
                       setName(event.target.value);
@@ -740,18 +707,23 @@ function AuthScreen({
                     autoComplete="name"
                   />
                 </div>
-                {errors.name && <small>{errors.name}</small>}
+                {errors.name && <small id="sign-up-name-error">{errors.name}</small>}
               </label>
             )}
 
             <label className="field">
               <span>Email Address</span>
-              <div
-                className={`input-shell ${errors.email ? "input-shell--error" : ""}`}
-              >
-                <MailIcon />
+              <div className={`input-shell ${errors.email ? "input-shell--error" : ""}`}>
                 <input
                   type="email"
+                  aria-invalid={errors.email ? true : undefined}
+                  aria-describedby={
+                    errors.email
+                      ? isSignIn
+                        ? "sign-in-email-error"
+                        : "sign-up-email-error"
+                      : undefined
+                  }
                   value={email}
                   onChange={(event) => {
                     setEmail(event.target.value);
@@ -765,7 +737,11 @@ function AuthScreen({
                   autoComplete="email"
                 />
               </div>
-              {errors.email && <small>{errors.email}</small>}
+              {errors.email && (
+                <small id={isSignIn ? "sign-in-email-error" : "sign-up-email-error"}>
+                  {errors.email}
+                </small>
+              )}
             </label>
 
             {requestError && (
@@ -773,38 +749,32 @@ function AuthScreen({
                 {requestError}
               </p>
             )}
-            <button
-              className="primary-button auth-submit"
-              type="submit"
-              disabled={requestPending}
-            >
+            <button className="primary-button auth-submit" type="submit" disabled={requestPending}>
               {requestPending ? (
                 <>
                   <i className="spinner" /> Sending code...
                 </>
               ) : (
                 <>
-                  {mode === "signup" ? "Sign Up" : "Login"} <ArrowIcon />
+                  {isSignIn ? "Send sign-in code" : "Sign Up"} <ArrowIcon />
                 </>
               )}
             </button>
           </form>
 
-          <div className="trust-row">
-            <span>
-              <i>✓</i>No password required
-            </span>
-            <span>
-              <i>✓</i>Secure OTP access
-            </span>
-          </div>
+          {!isSignIn && (
+            <div className="trust-row">
+              <span>
+                <i>✓</i>No password required
+              </span>
+              <span>
+                <i>✓</i>Secure OTP access
+              </span>
+            </div>
+          )}
 
           <div className="switch-mode">
-            <span>
-              {mode === "signup"
-                ? "Already have an account?"
-                : "Don’t have an account?"}
-            </span>
+            <span>{mode === "signup" ? "Already have an account?" : "Don’t have an account?"}</span>
             <button
               type="button"
               onClick={() => switchMode(mode === "signup" ? "login" : "signup")}
@@ -813,10 +783,51 @@ function AuthScreen({
             </button>
           </div>
         </div>
-        <footer>
-          © 2025 DesignMind <span /> Privacy <span /> Terms
-        </footer>
       </section>
+      {isSignIn ? (
+        <figure className="dm-signin-drawing dm-canvas">
+          <figcaption className="dm-mono">
+            Email verification <span aria-hidden="true">⊕</span>
+          </figcaption>
+          <ol className="dm-signin-steps">
+            <li aria-current={!showOtp ? "step" : undefined}>
+              <span>01</span>
+              <strong>Enter your email</strong>
+            </li>
+            <li aria-current={showOtp ? "step" : undefined}>
+              <span>02</span>
+              <strong>Verify the code</strong>
+            </li>
+            <li>
+              <span>03</span>
+              <strong>Open your workspace</strong>
+            </li>
+          </ol>
+          <p className="dm-mono">No password required</p>
+        </figure>
+      ) : (
+        <section className="dm-signup-intro" aria-labelledby="signup-intro-title">
+          <h2 id="signup-intro-title">
+            Give your ideas
+            <br /> a <em>structure.</em>
+          </h2>
+          <p>Turn a few lines of text into a diagram that makes the steps and connections clear.</p>
+          <figure className="dm-signup-figure">
+            <figcaption className="dm-mono">
+              Prompt to flowchart <span aria-hidden="true">⊕</span>
+            </figcaption>
+            <blockquote>
+              “Show how a draft moves from writing to review and publication.”
+            </blockquote>
+            <div className="dm-canvas">
+              <DiagramSample nodes={["Write a draft", "Review", "Publish"]} />
+            </div>
+          </figure>
+        </section>
+      )}
+      <footer className="dm-signin-footer dm-mono">
+        © 2025 DesignMind <span>Privacy / Terms</span>
+      </footer>
 
       {showOtp && (
         <OtpModal
@@ -839,6 +850,8 @@ function DesignEditor() {
   const [diagram, setDiagram] = useState<DiagramData | null>(null);
   const [selectedNode, setSelectedNode] = useState<Node | null>(null);
   const [loading, setLoading] = useState(false);
+  const [hasGenerated, setHasGenerated] = useState(false);
+  const [generationError, setGenerationError] = useState("");
 
   useEffect(() => {
     getSampleDiagram().then(setDiagram);
@@ -848,51 +861,64 @@ function DesignEditor() {
     console.log("User prompt:", prompt);
 
     setLoading(true);
+    setGenerationError("");
     setSelectedNode(null);
 
     try {
       const result = await generateDiagramApi(prompt);
       setDiagram(result);
+      setHasGenerated(true);
     } catch (error) {
       console.error("Unable to load diagram:", error);
+      setGenerationError(getErrorMessage(error));
     } finally {
       setLoading(false);
     }
   };
 
   if (!diagram) {
-    return <div className="editor-loading">Loading DesignMind...</div>;
+    return (
+      <div className="editor-loading" role="status">
+        Loading DesignMind...
+      </div>
+    );
   }
 
   return (
-    <main className="design-editor">
+    <main className="dm-page design-editor">
       <header className="editor-header">
         <div className="editor-brand">
-          <span className="editor-brand-icon">D</span>
-          <strong>DesignMind</strong>
-          <span className="editor-header-divider" />
-          <span>Diagram Studio</span>
+          <div className="dm-logo">
+            <DesignMindLogo compact />
+          </div>
+          <h1>Diagram Studio</h1>
         </div>
 
         <div className="editor-header-right">
-          <span className="editor-status">
-            <i /> Sample diagram
+          <span className="editor-status dm-mono" aria-live="polite">
+            <i aria-hidden="true" />{" "}
+            {loading ? "Generating diagram" : hasGenerated ? "Generated diagram" : "Sample diagram"}
           </span>
 
           <a href="/" className="editor-home-link">
-            Back to home
+            Back to home <ArrowIcon />
           </a>
         </div>
       </header>
 
       <section className="editor-main">
-        <div className="editor-left">
+        <aside className="editor-left" aria-labelledby="studio-prompt-heading">
           <PromptInput onGenerate={generateDiagram} loading={loading} />
-        </div>
+          {generationError && (
+            <p className="editor-generation-error" role="alert">
+              {generationError}
+            </p>
+          )}
+        </aside>
 
-        <div className="editor-center">
+        <section className="editor-center" aria-labelledby="studio-diagram-title">
           <DiagramCanvas diagram={diagram} onSelectNode={setSelectedNode} />
-        </div>
+        </section>
 
         <EditorSidebar selectedNode={selectedNode} />
       </section>

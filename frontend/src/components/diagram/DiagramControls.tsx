@@ -1,12 +1,7 @@
-
 import { Download, LayoutGrid } from "lucide-react";
 import { useReactFlow } from "@xyflow/react";
 
-export default function DiagramControls({
-  onRelayout,
-}: {
-  onRelayout: () => void;
-}) {
+export default function DiagramControls({ onRelayout }: { onRelayout: () => void }) {
   const { getNodes, getEdges } = useReactFlow();
 
   const exportJSON = () => {
@@ -15,10 +10,7 @@ export default function DiagramControls({
       edges: getEdges(),
     };
 
-    const blob = new Blob(
-      [JSON.stringify(data, null, 2)],
-      { type: "application/json" }
-    );
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
 
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -31,14 +23,14 @@ export default function DiagramControls({
   };
 
   return (
-    <div className="diagram-controls">
-      <button onClick={onRelayout}>
-        <LayoutGrid size={16} />
+    <div className="diagram-controls" role="group" aria-label="Diagram actions">
+      <button type="button" onClick={onRelayout}>
+        <LayoutGrid size={16} aria-hidden="true" />
         Auto layout
       </button>
 
-      <button onClick={exportJSON}>
-        <Download size={16} />
+      <button type="button" onClick={exportJSON}>
+        <Download size={16} aria-hidden="true" />
         Export JSON
       </button>
     </div>

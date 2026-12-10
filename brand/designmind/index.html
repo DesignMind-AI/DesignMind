@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>DesignMind / Identity</title>
+<style>
+  :root{color:#252722;background:#f8f7f3;font-family:Arial,sans-serif}
+  *{box-sizing:border-box}body{margin:0}main{width:min(1120px,calc(100% - 36px));margin:auto}
+  header,section,footer{padding-block:28px;border-bottom:1px solid #bdbab0}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  header img{width:170px;max-width:58%}
+  h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.045em;line-height:1.03}
+  h1{font-size:clamp(44px,9vw,110px);max-width:9ch}
+  h2{font-size:clamp(26px,4.6vw,58px);margin-bottom:17px}
+  h3{font-size:22px;margin-top:12px}p{line-height:1.5}
+  a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%}
+  .mono,th,code{font:500 12px/1.45 ui-monospace,monospace}
+  .mono{letter-spacing:.07em;text-transform:uppercase}
+  .hero{display:grid;grid-template-columns:1fr .83fr;align-items:center;gap:24px}
+  .hero p{margin-top:16px;max-width:40ch}
+  .hero-mark{width:min(100%,310px);justify-self:center}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .panel{border:1px solid #bdbab0;padding:14px}
+  .panel p{margin-top:10px}
+  .concept img{width:96px}
+  .table-wrap{overflow-x:auto;margin-top:14px}
+  table{border-collapse:collapse;width:100%;min-width:640px;text-align:left;font-size:14px}
+  th,td{padding:9px;border-bottom:1px solid #dcdad2}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .plate{display:grid;align-content:center;justify-items:start;padding:18px;min-height:140px;border:1px solid #bdbab0}
+  .plate img{width:min(100%,240px);margin-bottom:12px}
+  .plate.stacked img{width:min(60%,145px)}
+  .plate.dark{background:#252722;color:#fff;border-color:#252722}
+  .sizes{display:flex;flex-wrap:wrap;align-items:end;gap:18px;margin-block:14px 20px}
+  .sizes img{margin-bottom:8px}
+  .browser-tab{display:inline-flex;align-items:center;gap:8px;background:#dcdad2;padding:8px 14px;border:1px solid #bdbab0;font-size:13px}
+  .palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+  .swatch{min-height:84px;border:1px solid #bdbab0;padding:8px;font-size:13px}
+  .swatch code{display:block}.inverse{color:#fff}
+  .geometry{justify-self:start;width:min(100%,275px);padding:16px;border:1px solid #bdbab0}
+  .geometry img{width:100%;background:linear-gradient(#dcdad2 1px,transparent 1px),linear-gradient(90deg,#dcdad2 1px,transparent 1px);background-size:6.25% 6.25%}
+  .rules{margin:0;padding-left:20px;line-height:1.5}.rules li+li{margin-top:9px}
+  .screens{display:grid;gap:16px}.screens figure{margin:0}.screens img{border:1px solid #bdbab0}.screens figcaption{margin-bottom:7px}
+  .files{margin:0;padding-left:20px;line-height:1.7}
+  @media(max-width:650px){header,section,footer{padding-block:20px}.hero,.grid,.pair{grid-template-columns:1fr}.hero-mark{width:140px;justify-self:start}.palette{grid-template-columns:1fr 1fr}.plate{min-height:110px}}
+</style>
+</head>
+<body><main>
+<header><img src="horizontal-charcoal.svg" alt="DesignMind"><span class="mono">Brand identity</span></header>
+<section class="hero">
+  <div><h1>Structure for ideas.</h1><p>A faceted D holds an M cut from the same silhouette. The two letters share one piece of geometry.</p></div>
+  <img class="hero-mark" src="monogram-charcoal.svg" alt="The selected DesignMind DM monogram">
+</section>
+<section>
+  <h2>Three interpretations</h2>
+  <div class="grid">
+    <article class="panel concept"><img src="concept-interlocking.svg" alt="Shared-rail DM"><h3>Interlocking</h3><p>The D and M join along a common upright. Both letters are easy to read at display sizes.</p></article>
+    <article class="panel concept"><img src="concept-counterform.svg" alt="An M cut into a faceted D"><h3>Counterform</h3><p>A single solid D contains a wide M-shaped cutout. Selected for its compact silhouette and small-size clarity.</p></article>
+    <article class="panel concept"><img src="concept-modular.svg" alt="DM assembled from separate modules"><h3>Modular</h3><p>Repeatable angular blocks form two stepped shapes with a visible seam.</p></article>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Concept</th><th scope="col">Distinctiveness</th><th scope="col">Recognition</th><th scope="col">Balance</th><th scope="col">Scalability</th><th scope="col">Memorability</th><th scope="col">App icon fit</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Interlocking</th><td>Shared rail</td><td>Both letters explicit</td><td>Dense junction</td><td>Junction softens at 16 px</td><td>Angular join</td><td>Fine in a roomy tile</td></tr>
+      <tr><th scope="row">Counterform</th><td>One cutout silhouette</td><td>D outline and M aperture</td><td>Compact mass and open center</td><td>Holds at 16 px</td><td>Single outline</td><td>Strong in a square</td></tr>
+      <tr><th scope="row">Modular</th><td>Repeatable blocks</td><td>D seam needs space</td><td>Weight pulls left</td><td>Seam fades at 16 px</td><td>Stepped outline</td><td>Better at larger sizes</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2>Logo system</h2>
+  <div class="pair">
+    <div class="plate"><img src="horizontal-charcoal.svg" alt="Charcoal horizontal DesignMind logo on ivory"><a class="mono" href="horizontal-charcoal.svg">Horizontal / charcoal SVG</a></div>
+    <div class="plate dark"><img src="horizontal-white.svg" alt="White horizontal DesignMind logo on charcoal"><a class="mono" href="horizontal-white.svg">Horizontal / white SVG</a></div>
+    <div class="plate stacked"><img src="stacked-charcoal.svg" alt="Charcoal stacked DesignMind logo on ivory"><a class="mono" href="stacked-charcoal.svg">Stacked / charcoal SVG</a></div>
+    <div class="plate dark stacked"><img src="stacked-white.svg" alt="White stacked DesignMind logo on charcoal"><a class="mono" href="stacked-white.svg">Stacked / white SVG</a></div>
+  </div>
+</section>
+<section>
+  <h2>From favicon to app icon</h2>
+  <div class="sizes">
+    <div><img src="monogram-charcoal-16.png" width="16" height="16" alt="DM"><code>16 px</code></div>
+    <div><img src="monogram-charcoal-32.png" width="32" height="32" alt="DM"><code>32 px</code></div>
+    <div><img src="monogram-charcoal-64.png" width="64" height="64" alt="DM"><code>64 px</code></div>
+    <div><img src="monogram-charcoal-128.png" width="128" height="128" alt="DM"><code>128 px</code></div>
+    <div><img src="app-icon-128.png" width="128" height="128" alt="White DM monogram on rounded charcoal application tile"><code>App icon</code></div>
+  </div>
+  <span class="browser-tab"><img src="favicon-16.png" width="16" height="16" alt="">DesignMind</span>
+</section>
+<section>
+  <h2>Construction and use</h2>
+  <div class="pair">
+    <div class="geometry"><img src="monogram-charcoal.svg" alt="DM monogram over a two-unit construction grid"></div>
+    <ul class="rules">
+      <li>Base artwork uses a 32 × 32 unit square. The D silhouette is 28 × 26 units with a straight spine and 4:3 chamfers.</li>
+      <li>The M is an even-odd cutout. Its uprights are 3.6 units wide, and its central notch runs from y = 15 to y = 20.6.</li>
+      <li>Keep six units of clear space outside the visible silhouette or outer edges of a lockup, scaled in proportion to the symbol.</li>
+      <li>Minimum sizes are 16 px for the standalone icon, 24 px high for the horizontal lockup, and 52 px high for the stacked lockup. Use the symbol alone in tighter spaces.</li>
+      <li>Keep the proportions and cutout intact. Use solid charcoal on light surfaces and solid white on dark surfaces.</li>
+      <li>The outlined wordmark is based on Geist Semibold with adjusted letter spacing. Use Geist for interface copy and Geist Mono for technical labels.</li>
+    </ul>
+  </div>
+  <div class="palette">
+    <div class="swatch inverse" style="background:#252722">Charcoal<code>#252722</code></div>
+    <div class="swatch" style="background:#f8f7f3">Ivory<code>#F8F7F3</code></div>
+    <div class="swatch" style="background:#dcdad2">Stone<code>#DCDAD2</code></div>
+    <div class="swatch inverse" style="background:#315b72">Muted cobalt<code>#315B72</code></div>
+  </div>
+</section>
+<section>
+  <h2>In the product</h2>
+  <div class="screens">
+    <figure><figcaption class="mono">Website navigation</figcaption><img src="website-navigation.png" alt="DesignMind homepage navigation with the new monogram"></figure>
+    <figure><figcaption class="mono">Diagram Studio toolbar</figcaption><img src="diagram-studio-toolbar.png" alt="Diagram Studio toolbar showing the new DesignMind identity"></figure>
+    <figure><figcaption class="mono">Website footer</figcaption><img src="website-footer.png" alt="The white wordmark on the charcoal homepage footer"></figure>
+  </div>
+</section>
+<footer>
+  <h2>Artwork</h2>
+  <ul class="files">
+    <li>Monogram: <a href="monogram-charcoal.svg">charcoal SVG</a>, <a href="monogram-white.svg">white SVG</a>, <a href="monogram-charcoal-512.png">charcoal transparent PNG</a>, <a href="monogram-white-512.png">white transparent PNG</a></li>
+    <li>Wordmark: <a href="wordmark-charcoal.svg">charcoal SVG</a>, <a href="wordmark-white.svg">white SVG</a></li>
+    <li>Horizontal: <a href="horizontal-charcoal-1000.png">charcoal transparent PNG</a>, <a href="horizontal-white-1000.png">white transparent PNG</a></li>
+    <li>Stacked: <a href="stacked-charcoal-640.png">charcoal transparent PNG</a>, <a href="stacked-white-640.png">white transparent PNG</a></li>
+    <li>App icon: <a href="app-icon.svg">SVG</a>, <a href="app-icon-512.png">512 px PNG</a></li>
+    <li>Favicon: <a href="favicon.svg">SVG</a>, <a href="favicon.ico">ICO</a>, <a href="favicon-16.png">16 px PNG</a>, <a href="favicon-32.png">32 px PNG</a>, <a href="favicon-48.png">48 px PNG</a></li>
+  </ul>
+</footer>
+</main></body></html>

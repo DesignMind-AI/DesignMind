@@ -1,74 +1,62 @@
-
-import { Info, Layers, Code2, Database } from "lucide-react";
+import { Layers3, MousePointer2 } from "lucide-react";
 import type { Node } from "@xyflow/react";
 
-export default function EditorSidebar({
-  selectedNode,
-}: {
-  selectedNode: Node | null;
-}) {
-  if (!selectedNode) {
-    return (
-      <aside className="editor-sidebar">
-        <div className="sidebar-empty">
-          <Layers size={30} />
-          <h3>Diagram properties</h3>
-          <p>Select a node on the canvas to view its details.</p>
-        </div>
-      </aside>
-    );
-  }
-
-  const data = selectedNode.data as Record<string, unknown>;
+export default function EditorSidebar({ selectedNode }: { selectedNode: Node | null }) {
+  const data = selectedNode?.data;
+  const variant = String(data?.variant ?? "default");
 
   return (
-    <aside className="editor-sidebar">
+    <aside className="editor-sidebar" aria-labelledby="studio-inspector-heading">
       <div className="sidebar-heading">
-        <Info size={18} />
-        <h3>Node properties</h3>
+        <Layers3 size={17} aria-hidden="true" />
+        <h2 id="studio-inspector-heading">Diagram properties</h2>
       </div>
-
-      <div className="sidebar-property">
-        <label>Node name</label>
-        <strong>{String(data.label ?? "")}</strong>
-      </div>
-
-      <div className="sidebar-property">
-        <label>Node ID</label>
-        <span>{selectedNode.id}</span>
-      </div>
-
-      <div className="sidebar-property">
-        <label>Node type</label>
-        <span>{String(data.originalType ?? "process")}</span>
-      </div>
-
-      <div className="sidebar-property">
-        <label>Description</label>
-        <p>{String(data.description ?? "No description available.")}</p>
-      </div>
-
-      {Boolean(data.technology) && (
-        <div className="sidebar-property">
-          <label><Code2 size={13} /> Technology</label>
-          <strong>{String(data.technology)}</strong>
+      {selectedNode && data ? (
+        <div className="sidebar-selection">
+          <p className="dm-mono">Selected node</p>
+          <h3>{String(data.label ?? "")}</h3>
+          <dl className="sidebar-properties">
+            <div>
+              <dt>Node ID</dt>
+              <dd>{selectedNode.id}</dd>
+            </div>
+            <div>
+              <dt>Node type</dt>
+              <dd>{String(data.originalType ?? "process")}</dd>
+            </div>
+            <div>
+              <dt>Description</dt>
+              <dd>{String(data.description ?? "No description available.")}</dd>
+            </div>
+            {Boolean(data.technology) && (
+              <div>
+                <dt>Technology</dt>
+                <dd>{String(data.technology)}</dd>
+              </div>
+            )}
+            {Boolean(data.group) && (
+              <div>
+                <dt>Group</dt>
+                <dd>{String(data.group)}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Variant</dt>
+              <dd>
+                <span className={`variant-tag ${variant}`}>{variant}</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      ) : (
+        <div className="sidebar-empty">
+          <MousePointer2 size={18} aria-hidden="true" />
+          <div>
+            <h3>No node selected</h3>
+            <p>Select a node on the canvas to inspect its details.</p>
+          </div>
         </div>
       )}
-
-      {Boolean(data.group) && (
-        <div className="sidebar-property">
-          <label><Database size={13} /> Group</label>
-          <strong>{String(data.group)}</strong>
-        </div>
-        
-      )}
-
-      <div className="sidebar-property">
-        <label>Variant</label>
-        <span className={`variant-tag ${String(data.variant ?? "default")}`}>
-          {String(data.variant ?? "default")}
-        </span>
-      </div>
     </aside>
   );
 }

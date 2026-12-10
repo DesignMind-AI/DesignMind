@@ -1,18 +1,6 @@
+import { Handle, Position, type NodeProps } from "@xyflow/react";
 
-import {
-  Handle,
-  Position,
-  type NodeProps,
-} from "@xyflow/react";
-
-import {
-  Play,
-  Square,
-  Server,
-  Database,
-  GitBranch,
-  Layers,
-} from "lucide-react";
+import { Play, Square, Server, Database, GitBranch, Layers } from "lucide-react";
 
 import type { CustomNodeData } from "../../utils/diagramConverter";
 
@@ -39,7 +27,7 @@ export default function CustomNode({ data, selected }: NodeProps) {
 
       <div className="custom-node-header">
         <div className="custom-node-icon">
-          <Icon size={17} />
+          <Icon size={16} aria-hidden="true" />
         </div>
 
         <span>{originalType.toUpperCase()}</span>
@@ -48,20 +36,12 @@ export default function CustomNode({ data, selected }: NodeProps) {
       <div className="custom-node-content">
         <strong>{nodeData.label}</strong>
 
-        {nodeData.description && (
-          <p>{nodeData.description}</p>
-        )}
+        {nodeData.description && <p>{nodeData.description}</p>}
 
-        {nodeData.technology && (
-          <div className="node-technology">
-            {nodeData.technology}
-          </div>
-        )}
+        {nodeData.technology && <div className="node-technology">{nodeData.technology}</div>}
       </div>
 
-      {nodeData.group && (
-        <div className="node-group">{nodeData.group}</div>
-      )}
+      {nodeData.group && <div className="node-group">{nodeData.group}</div>}
 
       <Handle type="source" position={Position.Right} />
     </div>
